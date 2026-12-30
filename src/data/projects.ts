@@ -57,7 +57,7 @@ export type LiveSite = { name: string; url: string; code?: string; about: string
 export const liveSites: LiveSite[] = [
   {
     name: 'Carrollton Periodontics',
-    url: 'https://carrolltonperio.com/',
+    url: 'https://www.carrolltonperio.com/',
     code: 'https://github.com/AnujModi/dr-kadri-website',
     about: 'Website for a dental practice in Carrollton, Georgia. React, TypeScript, Vite and Tailwind CSS.',
     role: 'I designed and built this site from scratch as its only developer.',

@@ -39,7 +39,7 @@ test('search engines see the right pages', async ({ page, request }) => {
   const titles = new Set<string>();
   for (const path of ['/', '/work/ledgerlabs/', '/work/trading-workstation/', '/work/websites/']) {
     await page.goto(path);
-    const address = `https://anujmodi.github.io${path}`;
+    const address = `https://anujmodi.web.app${path}`;
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', address);
     await expect(page.locator('meta[name=robots]')).toHaveCount(0);
     await expect(page.locator('meta[name=description]')).toHaveAttribute('content', /.{40,}/);
@@ -84,6 +84,14 @@ test('the resume downloads as a PDF', async ({ request }) => {
   expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-');
 });
 
+test('the home page says what work I take on and how to reach me', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText('Open to freelance and consulting')).toHaveCount(2);
+  await page.getByRole('link', { name: 'Contact me' }).click();
+  await expect(page.locator('#contact').getByRole('link', { name: 'Email me' })).toBeInViewport();
+  await expect(page.locator('#contact').getByRole('link', { name: 'Email me' })).toHaveAttribute('href', /^mailto:.+@/);
+});
+
 test('keyboard users can skip to the content', async ({ page }) => {
   await page.goto('/');
   await page.keyboard.press('Tab');
@@ -116,7 +124,7 @@ test('the catering form confirms without sending anything', async ({ page }) => 
 test('home page shows both live websites under Other work', async ({ page }) => {
   await page.goto('/');
   const section = page.locator('#other-work');
-  await expect(section.getByRole('link', { name: 'Carrollton Periodontics' })).toHaveAttribute('href', 'https://carrolltonperio.com/');
+  await expect(section.getByRole('link', { name: 'Carrollton Periodontics' })).toHaveAttribute('href', 'https://www.carrolltonperio.com/');
   await expect(section.getByRole('link', { name: 'Government Medical College, Bhavnagar' })).toHaveAttribute('href', 'https://gmcbhavnagar.edu.in/');
   await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Other work' })).toBeVisible();
 });

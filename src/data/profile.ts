@@ -11,6 +11,7 @@ export const profile = {
     'Data platforms, distributed services and the architecture behind them. I have worked on online upgrades for more than 100,000 databases, synchronous read replication, and splitting monoliths into services.',
   location: 'Toronto, Canada',
   focus: 'Backend and architecture',
+  availability: 'Open to freelance and consulting — websites for local businesses, backend systems',
   email: 'amgsmodi@gmail.com' as Fact,
   github: 'https://github.com/AnujModi',
   linkedin: 'https://www.linkedin.com/in/anujmodi95',

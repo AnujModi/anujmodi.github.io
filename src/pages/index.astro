@@ -32,8 +32,10 @@ const data = {
           <div><dt>Location</dt><dd>{profile.location}</dd></div>
         </dl>
         <p class="lead">{profile.intro}</p>
+        <p class="lead"><strong>{profile.availability}</strong></p>
         <div class="actions">
           <a class="btn main" href="/resume.pdf" download="Anuj-Modi-Resume.pdf">Download resume</a>
+          <a class="btn" href="#contact">Contact me</a>
           <a class="btn" href="#projects">See projects</a>
         </div>
       </div>
@@ -117,10 +119,12 @@ const data = {
 
   <section class="pad" id="contact">
     <h2>Contact</h2>
+    <p class="lead">{profile.availability}</p>
     <dl class="rows">
       <div><dt>Email</dt><dd>{profile.email ? <a href={`mailto:${profile.email}`}>{profile.email}</a> : <Gap value={null} label="Email" />}</dd></div>
       <div><dt>LinkedIn</dt><dd><a href={profile.linkedin}>linkedin.com/in/anujmodi95</a></dd></div>
       <div><dt>GitHub</dt><dd><a href={profile.github}>github.com/AnujModi</a></dd></div>
     </dl>
+    {profile.email && <div class="actions"><a class="btn main" href={`mailto:${profile.email}`}>Email me</a></div>}
   </section>
 </Page>
