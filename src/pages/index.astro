@@ -4,7 +4,7 @@ import Gap from '../components/Gap.astro';
 import Status from '../components/Status.astro';
 import Diagram from '../components/Diagram.astro';
 import { profile, jobs, earlierJobs, education, skills, languages } from '../data/profile';
-import { projects } from '../data/projects';
+import { projects, liveSites } from '../data/projects';
 const now = jobs[0];
 const data = {
   '@context': 'https://schema.org',
@@ -92,10 +92,19 @@ const data = {
         <p class="meta"><Status value={p.status} /> {p.stack.join(', ')}</p>
       </article>
     ))}
-    <article class="project">
-      <h3><a href="/work/websites/">Websites</a></h3>
-      <p>Two live websites, plus restaurant and driving school templates you can try.</p>
-    </article>
+  </section>
+
+  <section class="pad" id="other-work">
+    <h2>Other work</h2>
+    <p class="lead">Two live websites I built from scratch.</p>
+    {liveSites.map((s) => (
+      <article class="project">
+        <h3><a href={s.url}>{s.name}</a></h3>
+        <p>{s.about}</p>
+        <p><Gap value={s.role} label="My role" /></p>
+      </article>
+    ))}
+    <p><a href="/work/websites/">More about these websites, plus two templates you can try</a></p>
   </section>
 
   <section class="pad" id="skills">

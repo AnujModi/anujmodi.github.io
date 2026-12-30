@@ -112,3 +112,11 @@ test('the catering form confirms without sending anything', async ({ page }) => 
   await expect(page.locator('#done')).toContainText('nothing was sent');
   expect(sent).toEqual([]);
 });
+
+test('home page shows both live websites under Other work', async ({ page }) => {
+  await page.goto('/');
+  const section = page.locator('#other-work');
+  await expect(section.getByRole('link', { name: 'Carrollton Periodontics' })).toHaveAttribute('href', 'https://carrolltonperio.com/');
+  await expect(section.getByRole('link', { name: 'Government Medical College, Bhavnagar' })).toHaveAttribute('href', 'https://gmcbhavnagar.edu.in/');
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Other work' })).toBeVisible();
+});
