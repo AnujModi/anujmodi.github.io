@@ -39,7 +39,7 @@ test('search engines see the right pages', async ({ page, request }) => {
   const titles = new Set<string>();
   for (const path of ['/', '/work/ledgerlabs/', '/work/trading-workstation/', '/work/websites/']) {
     await page.goto(path);
-    const address = `https://anujmodi.web.app${path}`;
+    const address = `https://anujmodi.github.io${path}`;
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', address);
     await expect(page.locator('meta[name=robots]')).toHaveCount(0);
     await expect(page.locator('meta[name=description]')).toHaveAttribute('content', /.{40,}/);

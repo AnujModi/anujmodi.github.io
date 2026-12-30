@@ -12,7 +12,7 @@ Targets: Performance 95 or more; Accessibility, Best Practices and SEO 100. LCP 
 
 ## After publishing
 
-- [ ] The workflow run is green, and anujmodi.web.app shows the change
+- [ ] The workflow run is green, and both anujmodi.github.io and anujmodi.web.app show the change
 - [ ] The home page, one case study and `resume.pdf` open on a phone
 - [ ] [PageSpeed Insights](https://pagespeed.web.dev/) for the home page and one demo, mobile and desktop
 - [ ] Shared link preview looks right
@@ -21,7 +21,7 @@ Targets: Performance 95 or more; Accessibility, Best Practices and SEO 100. LCP 
 
 Once, after the first publish:
 
-- [ ] Add `https://anujmodi.web.app/` as a "URL prefix" property and verify it with the HTML tag or file
+- [ ] Add `https://anujmodi.github.io/` as a "URL prefix" property and verify it with the HTML tag or file
 - [ ] Submit `sitemap-index.xml` under Sitemaps
 - [ ] Use URL Inspection on the home page, then Request indexing
 

@@ -17,7 +17,7 @@ const font = (name, cssVariable, pkg, weights) => ({
 });
 
 export default defineConfig({
-  site: 'https://anujmodi.web.app',
+  site: 'https://anujmodi.github.io',
   trailingSlash: 'always',
   build: { inlineStylesheets: 'always' },
   devToolbar: { enabled: false },

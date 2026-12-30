@@ -1,12 +1,12 @@
-# Anuj Modi: portfolio
+# anujmodi.github.io
 
 My portfolio: experience, projects and case studies.
 
-**Live:** [anujmodi.web.app](https://anujmodi.web.app)
+**Live:** [anujmodi.github.io](https://anujmodi.github.io) · Backup: [anujmodi.web.app](https://anujmodi.web.app)
 
 ## Built with
 
-Astro, TypeScript, Vitest, Playwright, axe, Lighthouse, GitHub Actions and Firebase Hosting.
+Astro, TypeScript, Vitest, Playwright, axe, Lighthouse, GitHub Actions, GitHub Pages and Firebase Hosting.
 
 ## Run it locally
 
@@ -39,7 +39,7 @@ docs/            Release checklist
 
 ## Publishing
 
-Every push to `main` is scanned for secrets and fully tested. If everything passes, the same build is published to Firebase Hosting, the only place the site lives. See the [release checklist](docs/release-checklist.md).
+Every push to `main` is scanned for secrets and fully tested. If everything passes, the same build is published to GitHub Pages and Firebase Hosting. Search engines are pointed to the GitHub address. See the [release checklist](docs/release-checklist.md).
 
 ## Credits
 
