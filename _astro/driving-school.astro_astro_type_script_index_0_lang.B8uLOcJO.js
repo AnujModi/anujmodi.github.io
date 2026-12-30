@@ -1,0 +1,1 @@
+import{n,t}from"./demo.CltnLfPY.js";var e=document.querySelector(`#packs`);document.querySelectorAll(`[data-pick]`).forEach(n=>n.addEventListener(`click`,()=>e.value=n.dataset.pick)),n(n=>`We have your request${n.pack===`Not sure yet`?``:` about ${t(n.pack)}`}. We'll call you at ${t(n.phone)} to set up your lessons.`);
