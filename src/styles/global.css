@@ -1,0 +1,89 @@
+:root{
+  --paper:#EEF3F4; --sheet:#F9FBFB; --ink:#15293B; --soft:#475B6C; --line:#A9BBC6; --red:#BC2A1C;
+  --head:var(--font-barlow-condensed);
+  --body:var(--font-barlow);
+  --gap:clamp(48px,8vw,96px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+ul{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.4rem,7vw,4.25rem);letter-spacing:-.015em}
+h2{font-size:clamp(1.8rem,4vw,2.5rem)}
+h3{font-size:1.375rem}
+a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:var(--sheet);padding:12px;z-index:9}
+
+/* The drawing sheet that every page sits on */
+.sheet{width:min(1160px,100% - 24px);margin:12px auto;background:var(--sheet);border:2px solid var(--ink)}
+.pad{padding-inline:clamp(18px,4vw,52px)}
+section{padding-block:var(--gap)}
+section+section{border-top:1px solid var(--line)}
+.lead{font-size:1.2rem;color:var(--soft);max-width:58ch;margin-top:18px}
+
+.top{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;border-bottom:2px solid var(--ink);padding-block:8px}
+.top nav{display:flex;flex-wrap:wrap;gap:0 20px}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.top a:hover{text-decoration:underline;text-decoration-color:var(--red)}
+.top .name{font:600 1.25rem var(--head)}
+
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border:2px solid var(--ink);font-weight:600;text-decoration:none}
+.btn.main{background:var(--ink);color:var(--sheet)}
+.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* Title block: the ruled table in the corner of a drawing */
+.block{display:grid;grid-template-columns:repeat(2,1fr);border:2px solid var(--ink);margin-top:32px}
+.block div{padding:10px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.block .wide{grid-column:1/-1;border-bottom:2px solid var(--ink);border-right:0}
+.block dt{font-size:.9rem;color:var(--soft)}
+.block dd{font-weight:600}
+.block .wide dd{font:600 clamp(1.4rem,3.4vw,1.9rem)/1.2 var(--head)}
+
+.split{display:grid;gap:40px}
+@media(min-width:900px){.split{grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:64px;align-items:start}}
+
+.gap{color:var(--red);border:1px dashed var(--red);padding:0 6px;font-weight:600}
+.status{display:inline-block;font-weight:600;font-size:.95rem;padding:2px 10px;border:2px solid var(--ink);background:var(--sheet)}
+.status.s-built{background:var(--ink);color:var(--sheet)}
+.status.s-planned{border-style:dashed}
+
+/* Experience */
+.job{display:grid;gap:6px 40px;padding-block:28px;border-top:1px solid var(--line)}
+.job:first-of-type{margin-top:28px}
+.job .when{color:var(--soft)}
+.job ul{margin-top:12px;display:grid;gap:8px;max-width:68ch}
+.job li,.list li{padding-left:20px;position:relative}
+.job li::before,.list li::before{content:'';position:absolute;left:0;top:.72em;width:10px;border-top:2px solid var(--ink)}
+.list.planned li::before{border-top-style:dashed;border-color:var(--red)}
+.job.now{border:2px solid var(--ink);padding:24px}
+@media(min-width:760px){.job{grid-template-columns:210px 1fr}}
+
+.list{display:grid;gap:10px;margin-top:16px}
+.two{display:grid;gap:40px}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.rows{margin-top:28px}
+.rows>li,.rows>div{display:grid;gap:4px 40px;padding-block:20px;border-top:1px solid var(--line)}
+@media(min-width:760px){.rows>li,.rows>div{grid-template-columns:210px 1fr}}
+.rows dt{font:600 1.2rem var(--head)}
+.project{padding-block:28px;border-top:1px solid var(--line);display:grid;gap:12px}
+.project:first-of-type{margin-top:28px}
+.project h3{font-size:1.75rem}
+.project p{max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--soft)}
+.prose>*+*{margin-top:16px}
+.prose h3{margin-top:32px}
+.prose p{max-width:66ch}
+
+figure.dia{border:1px solid var(--line);background:var(--paper);padding:16px}
+figure.dia svg{display:block;width:100%;max-width:440px;height:auto;margin:auto}
+figcaption{font-size:.95rem;color:var(--soft);margin-top:12px}
+
+.foot{border-top:2px solid var(--ink);padding-block:24px;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center}
+.foot a{display:inline-flex;align-items:center;min-height:44px}

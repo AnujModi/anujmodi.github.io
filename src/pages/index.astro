@@ -1,0 +1,117 @@
+---
+import Page from '../layouts/Page.astro';
+import Gap from '../components/Gap.astro';
+import Status from '../components/Status.astro';
+import Diagram from '../components/Diagram.astro';
+import { profile, jobs, earlierJobs, education, skills, languages } from '../data/profile';
+import { projects } from '../data/projects';
+const now = jobs[0];
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: profile.name,
+    url: Astro.site!.href,
+    description: profile.intro,
+    jobTitle: now.title ?? undefined,
+    worksFor: { '@type': 'Organization', name: now.company },
+    alumniOf: education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.school })),
+    sameAs: [profile.github, profile.linkedin],
+  },
+};
+---
+<Page title="Anuj Modi | Backend engineering and architecture" description={profile.intro} data={data}>
+  <section class="pad">
+    <div class="split">
+      <div>
+        <h1>{profile.headline}</h1>
+        <dl class="block">
+          <div class="wide"><dt>Current position</dt><dd><Gap value={now.title} label="Job title" />, {now.company}</dd></div>
+          <div><dt>Focus</dt><dd>{profile.focus}</dd></div>
+          <div><dt>Location</dt><dd>{profile.location}</dd></div>
+        </dl>
+        <p class="lead">{profile.intro}</p>
+        <div class="actions">
+          <a class="btn main" href="/resume.pdf" download="Anuj-Modi-Resume.pdf">Download resume</a>
+          <a class="btn" href="#projects">See projects</a>
+        </div>
+      </div>
+      <Diagram id="repl" title="Synchronous read replication" height={330}
+        desc="Applications send requests to a query router. Writes go to the primary database. Reads go to two replicas. The primary waits for the replicas before a commit is confirmed."
+        nodes={[
+          { x: 100, y: 10, w: 140, label: 'Applications' },
+          { x: 100, y: 104, w: 140, label: 'Query router' },
+          { x: 10, y: 226, w: 120, label: 'Primary', sub: 'all writes' },
+          { x: 210, y: 180, w: 120, label: 'Replica 1', sub: 'reads' },
+          { x: 210, y: 268, w: 120, label: 'Replica 2', sub: 'reads' },
+        ]}
+        edges={[
+          { d: 'M170 62V102' },
+          { d: 'M100 130H70V224', text: 'write', tx: 32, ty: 180 },
+          { d: 'M240 130H270V178', text: 'read', tx: 278, ty: 156 },
+          { d: 'M130 240H170V206H208' },
+          { d: 'M130 264H170V294H208', text: 'commit waits', tx: 94, ty: 314 },
+        ]}>
+        Synchronous read replication, the kind of system I have built. This is the general pattern, not an employer's design.
+      </Diagram>
+    </div>
+  </section>
+
+  <section class="pad" id="experience">
+    <h2>Experience</h2>
+    {jobs.map((job, i) => (
+      <article class:list={['job', { now: i === 0 }]}>
+        <p class="when"><Gap value={job.start} label="Start date" /> to <Gap value={job.end} label="End date" /><br />{job.place}</p>
+        <div>
+          <h3>{job.company}, <Gap value={job.title} label="Job title" /></h3>
+          {'summary' in job && <p><Gap value={job.summary} label="Role summary" /></p>}
+          {job.points.length > 0 && <ul>{job.points.map((p) => <li>{p}</li>)}</ul>}
+        </div>
+      </article>
+    ))}
+    <div class="two" style="margin-top:20px">
+      <div>
+        <h3>Earlier</h3>
+        <ul class="list">{earlierJobs.map((j) => <li>{j.title}, {j.company}, {j.place}. {j.dates}.</li>)}</ul>
+      </div>
+      <div>
+        <h3>Education</h3>
+        <ul class="list">{education.map((e) => <li>{e.degree}, {e.school}. {e.date}.</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" id="projects">
+    <h2>Projects</h2>
+    <p class="lead">Each project says what is finished and what is only planned.</p>
+    {projects.map((p) => (
+      <article class="project">
+        <h3><a href={`/work/${p.slug}/`}>{p.name}</a></h3>
+        <p>{p.summary}</p>
+        <p class="meta"><Status value={p.status} /> {p.stack.join(', ')}</p>
+      </article>
+    ))}
+    <article class="project">
+      <h3><a href="/work/websites/">Websites</a></h3>
+      <p>Two live websites, plus restaurant and driving school templates you can try.</p>
+    </article>
+  </section>
+
+  <section class="pad" id="skills">
+    <h2>Skills</h2>
+    <dl class="rows">
+      {skills.map((s) => <div><dt>{s.name}</dt><dd>{s.items.join(', ')}</dd></div>)}
+      <div><dt>Languages</dt><dd>{languages.join(', ')}. I choose the language to fit the system.</dd></div>
+    </dl>
+  </section>
+
+  <section class="pad" id="contact">
+    <h2>Contact</h2>
+    <dl class="rows">
+      <div><dt>Email</dt><dd>{profile.email ? <a href={`mailto:${profile.email}`}>{profile.email}</a> : <Gap value={null} label="Email" />}</dd></div>
+      <div><dt>LinkedIn</dt><dd><a href={profile.linkedin}>linkedin.com/in/anujmodi95</a></dd></div>
+      <div><dt>GitHub</dt><dd><a href={profile.github}>github.com/AnujModi</a></dd></div>
+    </dl>
+  </section>
+</Page>

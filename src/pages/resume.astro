@@ -1,0 +1,56 @@
+---
+// Source of resume.pdf. scripts/make-resume.mjs prints this page.
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import Gap from '../components/Gap.astro';
+import { profile, jobs, earlierJobs, education, skills, languages } from '../data/profile';
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anuj Modi resume</title>
+    <meta name="description" content="Resume of Anuj Modi." />
+    <meta name="robots" content="noindex" />
+    <Font cssVariable="--font-barlow-condensed" preload />
+    <Font cssVariable="--font-barlow" preload />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      @page { size: Letter; margin: 14mm 15mm; }
+      body { background: #fff; font-size: 10.5pt; line-height: 1.42; }
+      main { max-width: 190mm; margin: auto; padding: 16px; }
+      @media print { main { padding: 0; } }
+      h1 { font-size: 25pt; }
+      h2 { font-size: 14pt; margin-top: 14pt; padding-bottom: 3pt; border-bottom: 1.5pt solid var(--ink); break-after: avoid; }
+      h3 { font-size: 12pt; }
+      .role { font: 600 13pt var(--head); margin-top: 3pt; }
+      .line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; margin-top: 9pt; break-after: avoid; }
+      ul { margin-top: 3pt; padding-left: 14pt; list-style: disc; }
+      li { margin-top: 2pt; break-inside: avoid; }
+      p { margin-top: 4pt; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>{profile.name}</h1>
+      <p class="role"><Gap value={jobs[0].title} label="Job title" />, {jobs[0].company}</p>
+      <p>{profile.location} | {profile.email ? <a href={`mailto:${profile.email}`}>{profile.email}</a> : <Gap value={null} label="Email" />} | <a href={profile.linkedin}>linkedin.com/in/anujmodi95</a> | <a href={profile.github}>github.com/AnujModi</a></p>
+      <p>{profile.headline} {profile.intro}</p>
+      <h2>Experience</h2>
+      {jobs.map((j) => (
+        <div>
+          <div class="line"><h3>{j.company}, <Gap value={j.title} label="Job title" /></h3><span>{j.place}, <Gap value={j.start} label="Start date" /> to <Gap value={j.end} label="End date" /></span></div>
+          {'summary' in j && <p><Gap value={j.summary} label="Role summary" /></p>}
+          {j.points.length > 0 && <ul>{j.points.map((p) => <li>{p}</li>)}</ul>}
+        </div>
+      ))}
+      {earlierJobs.map((j) => <div class="line"><h3>{j.company}, {j.title}</h3><span>{j.place}, {j.dates}</span></div>)}
+      <h2>Skills</h2>
+      {skills.map((s) => <p><strong>{s.name}:</strong> {s.items.join(', ')}</p>)}
+      <p><strong>Languages:</strong> {languages.join(', ')}</p>
+      <h2>Education</h2>
+      {education.map((e) => <div class="line"><span><strong>{e.degree}</strong>, {e.school}</span><span>{e.date}</span></div>)}
+    </main>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { photo: ImageMetadata; alt: string; sizes: string; first?: boolean }
+const { photo, alt, sizes, first = false } = Astro.props;
+---
+<Image src={photo} alt={alt} widths={[300, 450, 700, 1050]} sizes={sizes} format="webp" quality={62} priority={first} />

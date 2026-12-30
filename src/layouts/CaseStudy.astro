@@ -1,0 +1,26 @@
+---
+import Page from './Page.astro';
+import Status from '../components/Status.astro';
+import type { Project } from '../data/projects';
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+<Page title={`${project.name} case study | Anuj Modi`} description={project.summary}>
+  <section class="pad">
+    <h1>{project.name}</h1>
+    <p class="lead">{project.summary}</p>
+    <dl class="block">
+      <div><dt>Status</dt><dd><Status value={project.status} /></dd></div>
+      <div><dt>Built with</dt><dd>{project.stack.join(', ')}</dd></div>
+    </dl>
+    <slot name="links" />
+  </section>
+  <slot />
+  <section class="pad" id="status">
+    <h2>Finished and planned</h2>
+    <div class="two" style="margin-top:28px">
+      <div><h3>Finished</h3><ul class="list">{project.built.map((x) => <li>{x}</li>)}</ul></div>
+      <div><h3>Planned, not built</h3><ul class="list planned">{project.planned.map((x) => <li>{x}</li>)}</ul></div>
+    </div>
+  </section>
+</Page>

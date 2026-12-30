@@ -1,0 +1,5 @@
+---
+interface Props { value: string | null | undefined; label: string }
+const { value, label } = Astro.props;
+---
+{value ? <Fragment>{value}</Fragment> : <span class="gap" data-gap={label}>{label} to confirm</span>}

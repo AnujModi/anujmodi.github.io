@@ -1,0 +1,33 @@
+{
+  "name": "main-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/make-resume.mjs",
+    "preview": "astro preview --port 4330",
+    "test": "npm run test:unit && npm run build && npm run test:browser",
+    "test:unit": "vitest run",
+    "test:browser": "playwright test",
+    "check:release": "node scripts/check-release.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/baloo-2": "^6.0.2",
+    "@fontsource/barlow": "^6.0.2",
+    "@fontsource/barlow-semi-condensed": "^6.0.2",
+    "@fontsource/mukta": "^6.0.0",
+    "@fontsource/overpass": "^6.0.2",
+    "astro": "^7.5.5"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "lighthouse": "^13.9.1",
+    "vitest": "^5.1.2"
+  }
+}

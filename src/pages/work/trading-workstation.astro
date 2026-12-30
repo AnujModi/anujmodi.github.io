@@ -1,0 +1,50 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import Diagram from '../../components/Diagram.astro';
+import { projects } from '../../data/projects';
+const project = projects.find((p) => p.slug === 'trading-workstation')!;
+---
+<CaseStudy project={project}>
+  <section class="pad">
+    <div class="split">
+      <div class="prose">
+        <h2>The problem</h2>
+        <p>A trading screen has to keep many moving numbers readable while someone places an order. That makes it a good place to practise live state, input checks and accessible tables.</p>
+        <p>Prices, tickers, orders and money will all be simulated. It will not connect to a market or a broker.</p>
+        <p>This page describes the design. Only a starter application exists so far.</p>
+      </div>
+      <Diagram id="desk" title="Trading workstation, planned" height={336}
+        desc="Planned design, not built. A price simulator feeds a price store. The store updates the watchlist and chart, and an order engine. The order ticket sends orders to the engine, which updates positions."
+        nodes={[
+          { x: 100, y: 10, w: 140, label: 'Price simulator', planned: true },
+          { x: 100, y: 94, w: 140, label: 'Price store', planned: true },
+          { x: 10, y: 188, w: 140, label: 'Watchlist, chart', planned: true },
+          { x: 190, y: 188, w: 140, label: 'Order engine', planned: true },
+          { x: 10, y: 274, w: 140, label: 'Order ticket', planned: true },
+          { x: 190, y: 274, w: 140, label: 'Positions', planned: true },
+        ]}
+        edges={[
+          { d: 'M170 62V92', planned: true },
+          { d: 'M130 146V168H80V186', planned: true }, { d: 'M210 146V168H260V186', planned: true },
+          { d: 'M150 300H170V224H188', planned: true }, { d: 'M260 240V272', planned: true },
+        ]}>
+        Planned. Dashed parts do not exist yet.
+      </Diagram>
+    </div>
+  </section>
+
+  <section class="pad prose">
+    <h2>Design decisions</h2>
+    <h3>Repeatable random prices</h3>
+    <p>The simulator will take a seed, so the same seed gives the same prices. Tests can then check exact orders and profit or loss.</p>
+    <h3>Order rules kept apart from the screen</h3>
+    <p>Filling orders and working out positions will be plain functions with no interface code, so they can be tested without a browser.</p>
+    <h3>A label that never goes away</h3>
+    <p>Every screen will say that the data is simulated.</p>
+  </section>
+
+  <section class="pad prose">
+    <h2>Tests</h2>
+    <p>The starter application has only its generated tests. Unit, browser and accessibility tests are part of the first version.</p>
+  </section>
+</CaseStudy>

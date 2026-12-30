@@ -1,0 +1,37 @@
+---
+import Page from '../../layouts/Page.astro';
+import Gap from '../../components/Gap.astro';
+import { liveSites, demos } from '../../data/projects';
+---
+<Page title="Websites | Anuj Modi" description="Two live websites, plus restaurant and driving school templates.">
+  <section class="pad">
+    <h1>Websites</h1>
+    <p class="lead">Two sites in use today, and two templates for local businesses.</p>
+  </section>
+  <section class="pad">
+    <h2>Live websites</h2>
+    {liveSites.map((s) => (
+      <article class="project">
+        <h3><a href={s.url}>{s.name}</a></h3>
+        <p>{s.about}</p>
+        <p><Gap value={s.role} label="My role" /></p>
+        <ul class="list">{s.points.map((x) => <li>{x}</li>)}</ul>
+        {s.code && <p><a href={s.code}>View the code for {s.name}</a></p>}
+      </article>
+    ))}
+  </section>
+  <section class="pad">
+    <h2>Templates</h2>
+    <p class="lead">These businesses are invented. The forms check what you type and send nothing.</p>
+    {demos.map((d) => (
+      <article class="project">
+        <h3><a href={d.url}>{d.name}</a></h3>
+        <p>{d.kind}. {d.about}</p>
+      </article>
+    ))}
+    <div class="prose" style="margin-top:32px">
+      <h3>How the templates work</h3>
+      <p>The business name, colours, prices and photos sit in one settings block at the top of each page. The template picks readable text for whatever brand colours are set. Pages are built ahead of time, so they appear complete without waiting for scripts.</p>
+    </div>
+  </section>
+</Page>

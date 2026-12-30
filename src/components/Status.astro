@@ -1,0 +1,6 @@
+---
+import type { Status } from '../data/projects';
+interface Props { value: Status }
+const { value } = Astro.props;
+---
+<span class:list={['status', { 's-built': value === 'Built', 's-planned': value === 'Planned' }]}>{value}</span>

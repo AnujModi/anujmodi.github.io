@@ -1,0 +1,82 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import Diagram from '../../components/Diagram.astro';
+import { projects } from '../../data/projects';
+const project = projects.find((p) => p.slug === 'ledgerlabs')!;
+---
+<CaseStudy project={project}>
+  <div class="actions" slot="links">
+    <a class="btn main" href="https://anujmodi.github.io/ledgerlabs/">Open the live demo</a>
+    <a class="btn" href="https://github.com/AnujModi/ledgerlabs">View the code</a>
+  </div>
+
+  <section class="pad">
+    <div class="split">
+      <div class="prose">
+        <h2>The problem</h2>
+        <p>Banking screens look simple, but the software behind them has to handle money exactly, reject bad requests and stay easy to change. LedgerLabs is where I work through those decisions in the open, one tested piece at a time.</p>
+        <p>The first piece is deliberately small: read an account and its transactions. The API returns fixed sample data, and it gives the same sample account for any account ID.</p>
+        <h3>How it fits together today</h3>
+        <p>The dashboard can read from the API when both run on the same computer. The published site has no API behind it, so it is built with demo data and labelled as a demo.</p>
+      </div>
+      <Diagram id="now" title="LedgerLabs today" height={330}
+        desc="The React dashboard uses demo data on the live site. When run locally it calls the Spring Boot API, which uses an account service that returns fixed sample data."
+        nodes={[
+          { x: 90, y: 10, w: 160, label: 'React dashboard' },
+          { x: 10, y: 110, w: 140, label: 'Demo data', sub: 'on the live site' },
+          { x: 190, y: 110, w: 140, label: 'Spring Boot API', sub: 'run locally' },
+          { x: 190, y: 194, w: 140, label: 'Account service' },
+          { x: 190, y: 270, w: 140, label: 'Sample data', sub: 'fixed, in code' },
+        ]}
+        edges={[{ d: 'M130 62V84H80V108' }, { d: 'M210 62V84H260V108' }, { d: 'M260 162V192' }, { d: 'M260 246V268' }]}>
+        Today. Everything here is built.
+      </Diagram>
+    </div>
+  </section>
+
+  <section class="pad prose">
+    <h2>Decisions</h2>
+    <h3>Decimal money in the API</h3>
+    <p>Amounts are decimal types, never floating point, so the API cannot introduce rounding errors. The dashboard still converts them to ordinary numbers to add up totals. That is fine for a display and would not be for a transfer.</p>
+    <h3>Bad input stops at the edge</h3>
+    <p>Account and transaction IDs are typed in the web layer. A malformed ID gets a 400 before any business code runs, and an unknown transaction gets a 404. Both are tested.</p>
+    <h3>One application, clear layers</h3>
+    <p>The API is a single application with a web layer and a service layer. Splitting it into services now would add cost with no benefit at this size.</p>
+    <h3>Demo data chosen at build time</h3>
+    <p>If no API address is given, the production build uses demo data. The public site works without a server and never shows a broken page.</p>
+  </section>
+
+  <section class="pad prose">
+    <h2>Tests</h2>
+    <p>There are 10 API tests: 5 for the web layer, 4 for the service and 1 that starts the whole application. The dashboard has 2 tests, covering loading and filtering. GitHub Actions runs them when the matching part of the code changes, and the dashboard's must pass before it is published.</p>
+    <p>There are no browser or automated accessibility tests yet.</p>
+  </section>
+
+  <section class="pad">
+    <div class="split">
+      <div class="prose">
+        <h2>Where it goes next</h2>
+        <p>The next version adds login and a real database. Two copies of the API behind a load balancer then make it possible to test what happens when one of them fails.</p>
+        <p>None of this is built yet. Dashed lines mark planned work.</p>
+      </div>
+      <Diagram id="next" title="LedgerLabs, planned" height={330}
+        desc="Planned design, not built. The React dashboard calls an Nginx load balancer, which shares requests between two API copies with login. Both use one PostgreSQL database, and monitoring watches them."
+        nodes={[
+          { x: 90, y: 10, w: 160, label: 'React dashboard' },
+          { x: 90, y: 92, w: 160, label: 'Nginx', sub: 'load balancer', planned: true },
+          { x: 10, y: 184, w: 140, label: 'API copy 1', sub: 'with login', planned: true },
+          { x: 190, y: 184, w: 140, label: 'API copy 2', sub: 'with login', planned: true },
+          { x: 10, y: 270, w: 140, label: 'PostgreSQL', planned: true },
+          { x: 190, y: 270, w: 140, label: 'Monitoring', planned: true },
+        ]}
+        edges={[
+          { d: 'M170 62V90', planned: true },
+          { d: 'M130 144V164H80V182', planned: true }, { d: 'M210 144V164H260V182', planned: true },
+          { d: 'M80 236V268', planned: true }, { d: 'M260 236V268', planned: true },
+          { d: 'M190 226L152 278', planned: true }, { d: 'M150 226L188 278', planned: true },
+        ]}>
+        Planned. Dashed parts do not exist yet.
+      </Diagram>
+    </div>
+  </section>
+</CaseStudy>
