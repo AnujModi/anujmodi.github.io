@@ -7,3 +7,6 @@ playwright-report/
 .idea/
 .DS_Store
 Thumbs.db
+.firebase/
+firebase-debug.log
+*service-account*.json

@@ -2,11 +2,11 @@
 
 My portfolio: experience, projects and case studies.
 
-**Live:** [anujmodi.github.io](https://anujmodi.github.io)
+**Live:** [anujmodi.github.io](https://anujmodi.github.io) · Mirror: [anujmodi.web.app](https://anujmodi.web.app)
 
 ## Built with
 
-Astro, TypeScript, Vitest, Playwright, axe, Lighthouse, GitHub Actions and GitHub Pages.
+Astro, TypeScript, Vitest, Playwright, axe, Lighthouse, GitHub Actions, GitHub Pages and Firebase Hosting.
 
 ## Run it locally
 
@@ -23,6 +23,7 @@ npm run dev
 | `npm run build` | Build the pages and `resume.pdf` |
 | `npm run preview` | Open the last build at `localhost:4330` |
 | `npm run lighthouse` | Score every page on mobile and desktop |
+| `npm run deploy:firebase` | Test, then publish to Firebase from this computer |
 | `npm run check:release` | Stop if a fact is unconfirmed or private contact details slipped in |
 
 ## Project structure
@@ -38,7 +39,7 @@ docs/            Release checklist
 
 ## Publishing
 
-Every push to `main` is scanned for secrets and fully tested. The site is published only if everything passes. See the [release checklist](docs/release-checklist.md).
+Every push to `main` is scanned for secrets and fully tested. If everything passes, the same build is published to GitHub Pages and Firebase Hosting. Search engines are pointed to the GitHub address. See the [release checklist](docs/release-checklist.md).
 
 ## Credits
 

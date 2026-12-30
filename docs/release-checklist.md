@@ -12,7 +12,7 @@ Targets: Performance 95 or more; Accessibility, Best Practices and SEO 100. LCP 
 
 ## After publishing
 
-- [ ] The workflow run is green
+- [ ] The workflow run is green, and both anujmodi.github.io and anujmodi.web.app show the change
 - [ ] The home page, one case study and `resume.pdf` open on a phone
 - [ ] [PageSpeed Insights](https://pagespeed.web.dev/) for the home page and one demo, mobile and desktop
 - [ ] Shared link preview looks right

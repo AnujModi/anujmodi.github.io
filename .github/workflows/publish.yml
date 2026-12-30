@@ -1,3 +1,4 @@
+# Every push to main is tested once, then the same build goes to GitHub Pages and Firebase.
 # Nothing is published unless every check passes.
 name: Test and publish
 
@@ -46,14 +47,21 @@ jobs:
       - name: Check that the site is ready to publish
         if: github.ref == 'refs/heads/main'
         run: npm run check:release
-      - name: Keep the tested pages for publishing
+      - name: Keep the tested pages for GitHub Pages
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+      - name: Keep the same pages for Firebase
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist
+          retention-days: 1
 
-  publish:
-    name: Publish to GitHub Pages
+  github-pages:
+    name: Publish to anujmodi.github.io
     if: github.ref == 'refs/heads/main'
     needs: [secrets, test]
     runs-on: ubuntu-latest
@@ -67,3 +75,27 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  firebase:
+    name: Publish to anujmodi.web.app
+    # Runs once the project variable and deploy key are set in the repository
+    if: github.ref == 'refs/heads/main' && vars.FIREBASE_PROJECT_ID != ''
+    needs: [secrets, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: firebase
+      url: https://anujmodi.web.app
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+      - uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a # v0, pinned so it cannot change unnoticed
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_ANUJMODI }}
+          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
+          channelId: live

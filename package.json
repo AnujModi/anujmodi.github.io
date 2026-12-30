@@ -13,7 +13,8 @@
     "test:unit": "vitest run",
     "test:browser": "playwright test",
     "check:release": "node scripts/check-release.mjs",
-    "lighthouse": "node scripts/lighthouse.mjs"
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "deploy:firebase": "npm test && npm run check:release && npx --yes firebase-tools@16 deploy --only hosting --project anujmodi"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
